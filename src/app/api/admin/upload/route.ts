@@ -30,6 +30,9 @@ export async function POST(request: NextRequest) {
     const token = process.env.GITHUB_TOKEN;
 
     if (isDev || !token) {
+      if (!isDev && !token) {
+        throw new Error("O painel está rodando em produção (Vercel) mas a variável de ambiente GITHUB_TOKEN não foi configurada. Por favor, adicione esta variável com as permissões corretas nas configurações do projeto na Vercel.");
+      }
       const fullPath = path.join(process.cwd(), relativePath);
       const dir = path.dirname(fullPath);
       if (!fs.existsSync(dir)) {

@@ -155,9 +155,11 @@ export default function AdminPage() {
         alert(`Salvo com sucesso! ${data.mode === "github" ? "As alterações foram enviadas para o GitHub e o site vai atualizar em menos de 2 minutos." : "Alteração salva localmente."}`);
       } else {
         setEditorError(data.error || "Erro ao salvar.");
+        alert("Erro ao salvar: " + (data.error || "Erro desconhecido"));
       }
     } catch {
       setEditorError("Erro de rede ao salvar.");
+      alert("Erro de rede ao salvar.");
     } finally {
       setSaving(false);
     }

@@ -5,7 +5,9 @@ import Link from "next/link";
 import { Calendar, Clock, ArrowRight, Compass } from "lucide-react";
 import { MarkdownItem } from "@/lib/content";
 
-export default function BlogFilter({ posts }: { posts: MarkdownItem[] }) {
+type BlogItem = MarkdownItem & { instagramUrl?: string };
+
+export default function BlogFilter({ posts }: { posts: BlogItem[] }) {
   const [activeCategory, setActiveCategory] = useState<string>("todos");
 
   const categories = [
@@ -13,7 +15,8 @@ export default function BlogFilter({ posts }: { posts: MarkdownItem[] }) {
     { id: "sao-joao-del-rei", name: "São João del Rei" },
     { id: "tiradentes", name: "Tiradentes" },
     { id: "serra-de-sao-jose", name: "Serra de São José" },
-    { id: "familiar", name: "Dicas para Famílias" }
+    { id: "familiar", name: "Dicas para Famílias" },
+    { id: "instagram", name: "Instagram" }
   ];
 
   const filteredPosts = activeCategory === "todos"
@@ -47,9 +50,39 @@ export default function BlogFilter({ posts }: { posts: MarkdownItem[] }) {
               key={post.slug}
               className="bg-white border border-slate-100 rounded-3xl overflow-hidden shadow-sm hover:shadow-md transition-all duration-300 flex flex-col justify-between group"
             >
-              <div className="h-52 bg-primary/10 relative flex items-center justify-center overflow-hidden border-b border-slate-100">
-                <div className="absolute inset-0 bg-gradient-to-t from-primary/30 to-transparent z-0" />
-                <Compass className="h-12 w-12 text-primary/30 group-hover:scale-110 group-hover:rotate-12 transition duration-300 relative z-10" />
+              <div className="h-52 bg-slate-100 relative overflow-hidden border-b border-slate-100 flex items-center justify-center">
+                {post.image ? (
+                  <img
+                    src={post.image}
+                    alt={post.title}
+                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                  />
+                ) : (
+                  <div className="w-full h-full bg-primary/10 flex items-center justify-center relative">
+                    <div className="absolute inset-0 bg-gradient-to-t from-primary/30 to-transparent z-0" />
+                    <Compass className="h-12 w-12 text-primary/30 group-hover:scale-110 group-hover:rotate-12 transition duration-300 relative z-10" />
+                  </div>
+                )}
+                {post.category === "instagram" && (
+                  <span className="absolute top-4 right-4 bg-gradient-to-tr from-yellow-500 via-red-500 to-purple-600 text-white p-2 rounded-full shadow-md z-10">
+                    <svg
+                      xmlns="http://www.w3.org/2000/svg"
+                      width="16"
+                      height="16"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      strokeWidth="2"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                      className="w-4 h-4"
+                    >
+                      <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+                      <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+                      <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+                    </svg>
+                  </span>
+                )}
               </div>
 
               <div className="p-6 space-y-4 flex-grow text-left">
@@ -73,12 +106,23 @@ export default function BlogFilter({ posts }: { posts: MarkdownItem[] }) {
               </div>
 
               <div className="px-6 pb-6 pt-2 text-left">
-                <Link
-                  href={`/blog/${post.slug}`}
-                  className="w-full bg-white hover:bg-primary border border-slate-200 hover:border-primary text-primary hover:text-white font-bold py-2.5 px-4 rounded-xl text-xs flex items-center justify-center gap-1.5 transition-all duration-300"
-                >
-                  Ler Artigo Completo <ArrowRight className="h-3.5 w-3.5" />
-                </Link>
+                {post.category === "instagram" ? (
+                  <a
+                    href={post.instagramUrl || "https://instagram.com"}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="w-full bg-white hover:bg-gradient-to-tr hover:from-yellow-500 hover:via-red-500 hover:to-purple-600 border border-slate-200 hover:border-transparent text-slate-700 hover:text-white font-bold py-2.5 px-4 rounded-xl text-xs flex items-center justify-center gap-1.5 transition-all duration-300 cursor-pointer"
+                  >
+                    Ver no Instagram <ArrowRight className="h-3.5 w-3.5" />
+                  </a>
+                ) : (
+                  <Link
+                    href={`/blog/${post.slug}`}
+                    className="w-full bg-white hover:bg-primary border border-slate-200 hover:border-primary text-primary hover:text-white font-bold py-2.5 px-4 rounded-xl text-xs flex items-center justify-center gap-1.5 transition-all duration-300"
+                  >
+                    Ler Artigo Completo <ArrowRight className="h-3.5 w-3.5" />
+                  </Link>
+                )}
               </div>
             </article>
           ))}

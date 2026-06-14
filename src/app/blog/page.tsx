@@ -1,11 +1,74 @@
 import React from "react";
 import { Sparkles, BookOpen } from "lucide-react";
-import { getBlogPosts, getCompanyConfig } from "@/lib/content";
+import { getBlogPosts, getCompanyConfig, MarkdownItem } from "@/lib/content";
 import BlogFilter from "@/components/BlogFilter";
 
+async function getInstagramPosts(): Promise<any[]> {
+  try {
+    const res = await fetch("https://feeds.behold.so/SYUJOdtxx0Pa7EWlaSDc", {
+      next: { revalidate: 3600 } // Cache do feed por 1 hora
+    });
+    if (!res.ok) return [];
+    const data = await res.json();
+    const postsArray = Array.isArray(data) ? data : (data && Array.isArray(data.posts) ? data.posts : []);
+    return postsArray.map((post: any) => {
+      const cleanCaption = post.caption || "";
+      const firstLine = cleanCaption.split("\n")[0] || "";
+      const title = firstLine.length > 60 ? firstLine.slice(0, 60) + "..." : firstLine || "Post do Instagram";
+      
+      let formattedDate = "";
+      if (post.timestamp) {
+        const d = new Date(post.timestamp);
+        formattedDate = d.toLocaleDateString("pt-BR", {
+          day: "2-digit",
+          month: "2-digit",
+          year: "numeric"
+        });
+      }
+
+      return {
+        title,
+        slug: `instagram-${post.id}`,
+        excerpt: cleanCaption,
+        date: formattedDate || "Recente",
+        readTime: "Rede Social",
+        category: "instagram",
+        image: post.mediaUrl || post.thumbnailUrl || "",
+        relatedRouteSlug: "",
+        keywords: [],
+        contentHtml: "",
+        instagramUrl: post.permalink || "https://instagram.com"
+      };
+    });
+  } catch (error) {
+    console.error("Erro ao buscar feed do Instagram para o blog:", error);
+    return [];
+  }
+}
+
+function parseDate(dateStr: string): Date {
+  if (!dateStr) return new Date(0);
+  if (dateStr.includes("/")) {
+    const [day, month, year] = dateStr.split("/").map(Number);
+    return new Date(year, month - 1, day);
+  }
+  const parts = dateStr.split("-").map(Number);
+  if (parts.length === 3) {
+    return new Date(parts[0], parts[1] - 1, parts[2]);
+  }
+  const parsed = Date.parse(dateStr);
+  return isNaN(parsed) ? new Date(0) : new Date(parsed);
+}
+
 export default async function BlogIndexPage() {
-  const posts = getBlogPosts();
+  const localPosts = getBlogPosts();
   const company = getCompanyConfig();
+  const instaPosts = await getInstagramPosts();
+
+  // Junta as postagens locais do blog com as do Instagram e ordena por data decrescente
+  const allPosts = [...localPosts, ...instaPosts].sort((a, b) => {
+    return parseDate(b.date).getTime() - parseDate(a.date).getTime();
+  });
 
   return (
     <div className="bg-beige-light min-h-screen py-12 font-sans">
@@ -25,7 +88,7 @@ export default async function BlogIndexPage() {
         </div>
 
         {/* Componente de Filtro e Grade de Artigos */}
-        <BlogFilter posts={posts} />
+        <BlogFilter posts={allPosts} />
 
         {/* Isca Digital Banner no Blog */}
         <section className="bg-primary text-white rounded-3xl p-8 md:p-12 relative overflow-hidden shadow-xl border border-primary-light">
