@@ -13,6 +13,7 @@ export interface Experience {
   included: string[];
   image: string;
   faqCategory: string;
+  price?: string;
 }
 
 // Tipo de Post/Guia

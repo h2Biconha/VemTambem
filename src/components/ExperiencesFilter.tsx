@@ -53,8 +53,14 @@ export default function ExperiencesFilter({ experiences }: { experiences: Experi
                 className="absolute inset-0 w-full h-full object-cover transition duration-500 group-hover:scale-105"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-primary/50 to-transparent z-10" />
-              <span className="absolute bottom-4 left-4 bg-white/90 text-primary text-[10px] font-bold px-2.5 py-1 rounded-md shadow-sm z-20 uppercase">
-                {route.duration}
+              <span className="absolute bottom-4 left-4 bg-white/90 text-primary text-[10px] font-bold px-2.5 py-1 rounded-md shadow-sm z-20 uppercase flex items-center gap-1.5">
+                <span>{route.duration}</span>
+                {route.price && (
+                  <>
+                    <span className="text-slate-300">|</span>
+                    <span className="text-secondary font-bold">{route.price}</span>
+                  </>
+                )}
               </span>
             </div>
 

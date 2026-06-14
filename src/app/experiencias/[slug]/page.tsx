@@ -136,6 +136,11 @@ export default async function ExperienciaDetailPage({ params }: PageProps) {
                     Dificuldade: {route.difficulty}
                   </span>
                 )}
+                {route.price && (
+                  <span className="text-[10px] font-bold text-slate-600 bg-slate-100 px-3 py-1 rounded-full">
+                    Valor: {route.price}
+                  </span>
+                )}
               </div>
               
               <h1 className="font-serif text-3xl sm:text-4xl lg:text-5xl font-bold text-primary tracking-tight leading-tight">
