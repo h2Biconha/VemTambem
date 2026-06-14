@@ -21,13 +21,28 @@ export async function POST(request: NextRequest) {
 
     const creds = JSON.parse(credsContent);
 
-    if (username === creds.username && password === creds.password) {
-      const token = getSessionToken(username, creds.password);
+    // Support both single user object (legacy) and multi-user dictionary
+    let isValid = false;
+    let storedPassword = "";
+
+    if (creds.username && creds.password) {
+      isValid = username === creds.username && password === creds.password;
+      storedPassword = creds.password;
+    } else {
+      storedPassword = creds[username] || "";
+      isValid = !!storedPassword && storedPassword === password;
+    }
+
+    if (isValid) {
+      const token = getSessionToken(username, storedPassword);
       
+      const hostname = request.nextUrl.hostname;
+      const isLocalIp = hostname.startsWith("192.168.") || hostname.startsWith("10.") || hostname === "localhost" || hostname === "127.0.0.1";
+
       const cookieStore = await cookies();
       cookieStore.set("vt_session", `${username}|${token}`, {
         httpOnly: true,
-        secure: process.env.NODE_ENV === "production",
+        secure: process.env.NODE_ENV === "production" && !isLocalIp,
         sameSite: "lax",
         path: "/",
         maxAge: 60 * 60 * 24, // 1 dia

@@ -1,6 +1,8 @@
 import { NextRequest, NextResponse } from "next/server";
 import { isAuthenticated } from "../check/route";
 import { revalidatePath } from "next/cache";
+import { cookies } from "next/headers";
+import { getAdminFile } from "@/lib/admin";
 import fs from "fs";
 import path from "path";
 
@@ -118,7 +120,34 @@ export async function POST(request: NextRequest) {
       fileContent = buildMarkdownString(content.metadata, content.body);
     } else if (type === "credentials") {
       relativePath = "src/content/admin-credentials.json";
-      fileContent = JSON.stringify(content, null, 2);
+      // Read existing credentials first to keep other users
+      let currentCreds: Record<string, string> = {};
+      try {
+        const existingContent = await getAdminFile(relativePath);
+        const parsed = JSON.parse(existingContent);
+        if (parsed.username && parsed.password) {
+          // If legacy format, convert to dictionary
+          currentCreds[parsed.username] = parsed.password;
+        } else {
+          currentCreds = parsed;
+        }
+      } catch {
+        // Ignore if file doesn't exist yet
+      }
+
+      // Get the authenticated user's current username from the session cookie
+      const cookieStore = await cookies();
+      const sessionCookie = cookieStore.get("vt_session");
+      const currentLoggedInUser = sessionCookie?.value.split("|")[0] || "vemtambemadmin";
+
+      // If the username changed, delete the old credentials key
+      if (currentLoggedInUser !== content.username) {
+        delete currentCreds[currentLoggedInUser];
+      }
+
+      // Update/add credentials
+      currentCreds[content.username] = content.password;
+      fileContent = JSON.stringify(currentCreds, null, 2);
     } else {
       return NextResponse.json({ error: "Tipo de conteúdo desconhecido." }, { status: 400 });
     }

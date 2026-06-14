@@ -17,8 +17,19 @@ export async function isAuthenticated(): Promise<boolean> {
     const credsContent = await getAdminFile("src/content/admin-credentials.json");
     const creds = JSON.parse(credsContent);
 
-    if (username === creds.username) {
-      const expectedToken = getSessionToken(username, creds.password);
+    // Support both single user object (legacy) and multi-user dictionary
+    let expectedPassword = "";
+
+    if (creds.username && creds.password) {
+      if (username === creds.username) {
+        expectedPassword = creds.password;
+      }
+    } else {
+      expectedPassword = creds[username] || "";
+    }
+
+    if (expectedPassword) {
+      const expectedToken = getSessionToken(username, expectedPassword);
       if (token === expectedToken) {
         return true;
       }
