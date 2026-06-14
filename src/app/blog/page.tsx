@@ -26,6 +26,12 @@ async function getInstagramPosts(): Promise<any[]> {
         });
       }
 
+      const mediaType = post.mediaType || post.media_type || "";
+      const mediaUrl = post.mediaUrl || post.media_url || "";
+      const thumbnailUrl = post.thumbnailUrl || post.thumbnail_url || "";
+      const isVideo = String(mediaType).toUpperCase() === "VIDEO" || mediaUrl.includes(".mp4") || mediaUrl.includes("/video/");
+      const imageUrl = isVideo ? (thumbnailUrl || mediaUrl) : (mediaUrl || thumbnailUrl);
+
       return {
         title,
         slug: `instagram-${post.id}`,
@@ -33,7 +39,7 @@ async function getInstagramPosts(): Promise<any[]> {
         date: formattedDate || "Recente",
         readTime: "Rede Social",
         category: "instagram",
-        image: post.mediaUrl || post.thumbnailUrl || "",
+        image: imageUrl || "",
         relatedRouteSlug: "",
         keywords: [],
         contentHtml: "",

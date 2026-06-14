@@ -779,7 +779,7 @@ function ToursTab({
     setFormData(editingItem);
   }, [editingItem]);
 
-  if (!editingItem) {
+  if (!editingItem || !formData) {
     return (
       <div className="space-y-4">
         <div className="flex items-center justify-between">
@@ -1002,7 +1002,7 @@ function BlogTab({
     setFormData(editingItem);
   }, [editingItem]);
 
-  if (!editingItem) {
+  if (!editingItem || !formData) {
     return (
       <div className="space-y-4">
         <div className="flex items-center justify-between">
@@ -1199,7 +1199,7 @@ function GuidesTab({
     setFormData(editingItem);
   }, [editingItem]);
 
-  if (!editingItem) {
+  if (!editingItem || !formData) {
     return (
       <div className="space-y-4">
         <div className="flex items-center justify-between">

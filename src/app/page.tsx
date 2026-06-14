@@ -22,13 +22,22 @@ export default async function HomePage() {
       const res = await fetch(company.beholdFeedUrl, { next: { revalidate: 3600 } }); // revalida a cada 1 hora (3600 segundos)
       if (res.ok) {
         const data = await res.json();
-        if (Array.isArray(data) && data.length > 0) {
-          instagramPosts = data.map((post: any) => ({
-            id: post.id,
-            imageUrl: post.mediaUrl || post.thumbnailUrl,
-            postUrl: post.permalink,
-            caption: post.caption || ""
-          })).slice(0, 4); // pega no máximo 4 posts
+        const postsArray = Array.isArray(data) ? data : (data && Array.isArray(data.posts) ? data.posts : []);
+        if (postsArray.length > 0) {
+          instagramPosts = postsArray.map((post: any) => {
+            const mediaType = post.mediaType || post.media_type || "";
+            const mediaUrl = post.mediaUrl || post.media_url || "";
+            const thumbnailUrl = post.thumbnailUrl || post.thumbnail_url || "";
+            const isVideo = String(mediaType).toUpperCase() === "VIDEO" || mediaUrl.includes(".mp4") || mediaUrl.includes("/video/");
+            const imageUrl = isVideo ? (thumbnailUrl || mediaUrl) : (mediaUrl || thumbnailUrl);
+            
+            return {
+              id: post.id,
+              imageUrl: imageUrl || "",
+              postUrl: post.permalink || post.postUrl || "https://instagram.com",
+              caption: post.caption || ""
+            };
+          }).slice(0, 4); // pega no máximo 4 posts
         }
       }
     } catch (err) {
