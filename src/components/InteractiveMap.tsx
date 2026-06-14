@@ -7,6 +7,7 @@ import { companyConfig } from "@/config/company";
 
 export default function InteractiveMap() {
   const [selectedRegion, setSelectedRegion] = useState<typeof companyConfig.regions[0] | null>(null);
+  const [hoveredRegion, setHoveredRegion] = useState<string | null>(null);
 
   // Mapeamento de roteiros vinculados a cada região para a CTA do popover
   const regionTours: { [key: string]: { title: string; link: string; type: string } } = {
@@ -84,27 +85,56 @@ export default function InteractiveMap() {
             <line x1="35" y1="55" x2="50" y2="80" stroke="rgba(27, 67, 50, 0.1)" strokeWidth="0.5" />
           </svg>
 
+          {/* Logo da Empresa como Marca d'Água no Mapa */}
+          <div className="absolute bottom-4 right-4 pointer-events-none opacity-15 select-none transition duration-300">
+            <img
+              src="/logo.png"
+              alt="Vem Também Turismo"
+              className="h-10 md:h-12 w-auto object-contain"
+            />
+          </div>
+
           {/* Pins Interativos */}
           {companyConfig.regions.map((region) => {
             const isSelected = selectedRegion?.name === region.name;
+            const isHovered = hoveredRegion === region.name;
+            const isActive = isSelected || isHovered;
+
             return (
               <button
                 key={region.name}
                 onClick={() => setSelectedRegion(region)}
-                className="absolute flex flex-col items-center group cursor-pointer"
+                onMouseEnter={() => setHoveredRegion(region.name)}
+                onMouseLeave={() => setHoveredRegion(null)}
+                className="absolute flex flex-col items-center group cursor-pointer z-10"
                 style={{
                   left: `${region.coordinates.x}%`,
                   top: `${region.coordinates.y}%`,
                   transform: "translate(-50%, -50%)"
                 }}
               >
+                {/* Efeito Glow / Pulsação atrás do Pin ativo */}
+                {isActive && (
+                  <motion.div
+                    layoutId={`glow-${region.name}`}
+                    initial={{ opacity: 0, scale: 0.8 }}
+                    animate={{ opacity: 0.4, scale: 1.5 }}
+                    exit={{ opacity: 0, scale: 0.8 }}
+                    transition={{
+                      repeat: Infinity,
+                      repeatType: "reverse",
+                      duration: 1.2
+                    }}
+                    className="absolute w-8 h-8 rounded-full bg-accent -z-10"
+                  />
+                )}
+
                 {/* Pin Icon */}
                 <motion.div
                   animate={{
-                    scale: isSelected ? 1.25 : 1,
-                    y: isSelected ? -3 : 0
+                    scale: isActive ? 1.25 : 1,
+                    y: isActive ? -3 : 0
                   }}
-                  whileHover={{ scale: 1.2, y: -2 }}
                   className={`p-2 rounded-full shadow-lg transition duration-200 ${
                     isSelected
                       ? "bg-accent text-primary"
@@ -114,12 +144,12 @@ export default function InteractiveMap() {
                   <MapPin className="h-4 w-4" />
                 </motion.div>
 
-                {/* Nome do Pin (Escondido em mobile se não selecionado, visível no hover/desktop) */}
+                {/* Nome do Pin */}
                 <span
                   className={`mt-1 text-[10px] md:text-xs font-semibold px-2 py-0.5 rounded-md shadow-sm border whitespace-nowrap transition-all duration-200 ${
-                    isSelected
-                      ? "bg-primary text-white border-primary"
-                      : "bg-white text-slate-800 border-slate-100 opacity-60 group-hover:opacity-100"
+                    isActive
+                      ? "bg-primary text-white border-primary scale-105"
+                      : "bg-white text-slate-800 border-slate-100 opacity-70 group-hover:opacity-100"
                   }`}
                 >
                   {region.name}
@@ -192,9 +222,15 @@ export default function InteractiveMap() {
                 animate={{ opacity: 1 }}
                 className="bg-slate-50 text-slate-800 p-6 rounded-2xl border border-slate-100 flex flex-col justify-center items-center text-center h-full min-h-[300px]"
               >
-                <div className="p-4 bg-primary/5 rounded-full text-primary mb-4">
-                  <Compass className="h-8 w-8" />
+                {/* Logo oficial da Vem Também como elemento principal de marca */}
+                <div className="mb-4">
+                  <img
+                    src="/logo.png"
+                    alt="Vem Também Turismo Logo"
+                    className="h-16 md:h-20 w-auto object-contain filter drop-shadow-md hover:scale-105 transition duration-300"
+                  />
                 </div>
+                
                 <h4 className="font-serif text-xl font-bold tracking-wide text-primary mb-2">
                   Região do Campo das Vertentes
                 </h4>
@@ -202,7 +238,7 @@ export default function InteractiveMap() {
                   Nossa equipe atua de ponta a ponta na região. Clique nos pins do mapa interativo para explorar as atrações e ver os roteiros sugeridos para cada localidade.
                 </p>
                 <span className="text-xs font-semibold text-primary/70 bg-primary/5 px-3 py-1 rounded-full">
-                  💡 Clique em um local para descobrir
+                  💡 Passe o mouse ou toque nos pins para interagir
                 </span>
               </motion.div>
             )}

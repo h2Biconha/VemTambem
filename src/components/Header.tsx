@@ -46,17 +46,11 @@ export default function Header() {
           <div className="flex items-center justify-between">
             {/* Logo */}
             <Link href="/" className="flex items-center gap-2 group">
-              <div className="bg-primary text-accent p-2 rounded-xl group-hover:scale-105 transition duration-300">
-                <Compass className="h-6 w-6" />
-              </div>
-              <div className="flex flex-col">
-                <span className="font-serif font-bold text-lg leading-tight tracking-wider text-primary">
-                  VEM TAMBÉM
-                </span>
-                <span className="font-sans text-xs tracking-[0.2em] font-semibold text-accent leading-none">
-                  TURISMO
-                </span>
-              </div>
+              <img
+                src="/logo.png"
+                alt="Vem Também Turismo"
+                className="h-10 sm:h-12 w-auto object-contain transition duration-300 group-hover:scale-105"
+              />
             </Link>
 
             {/* Desktop Navigation */}
