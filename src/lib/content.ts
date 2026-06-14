@@ -14,6 +14,7 @@ export interface Experience {
   image: string;
   faqCategory: string;
   price?: string;
+  gallery?: string[];
 }
 
 // Tipo de Post/Guia

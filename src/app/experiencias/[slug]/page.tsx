@@ -4,6 +4,7 @@ import Link from "next/link";
 import { Metadata } from "next";
 import { Clock, ChevronLeft, ArrowRight, ShieldCheck, CheckCircle, HelpCircle } from "lucide-react";
 import { getExperienceBySlug, getExperiences, getCompanyConfig, getCentralFaqs } from "@/lib/content";
+import ExperienceGallery from "@/components/ExperienceGallery";
 
 interface PageProps {
   params: Promise<{ slug: string }>;
@@ -151,6 +152,9 @@ export default async function ExperienciaDetailPage({ params }: PageProps) {
                 {route.description}
               </p>
             </div>
+
+            {/* Galeria de Fotos */}
+            <ExperienceGallery gallery={route.gallery} />
 
             {/* O que está incluso */}
             <div className="bg-white rounded-3xl p-6 sm:p-10 border border-slate-100 shadow-sm space-y-6">

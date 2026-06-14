@@ -1,10 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
-import fs from "fs";
-import path from "path";
 import { cookies } from "next/headers";
 import { getSessionToken } from "../login/route";
-
-const CREDENTIALS_PATH = path.join(process.cwd(), "src/content/admin-credentials.json");
+import { getAdminFile } from "@/lib/admin";
 
 export async function isAuthenticated(): Promise<boolean> {
   try {
@@ -17,11 +14,8 @@ export async function isAuthenticated(): Promise<boolean> {
 
     const [username, token] = sessionCookie.value.split("|");
 
-    if (!fs.existsSync(CREDENTIALS_PATH)) {
-      return false;
-    }
-
-    const creds = JSON.parse(fs.readFileSync(CREDENTIALS_PATH, "utf-8"));
+    const credsContent = await getAdminFile("src/content/admin-credentials.json");
+    const creds = JSON.parse(credsContent);
 
     if (username === creds.username) {
       const expectedToken = getSessionToken(username, creds.password);
@@ -39,7 +33,6 @@ export async function isAuthenticated(): Promise<boolean> {
 export async function GET(request: NextRequest) {
   const auth = await isAuthenticated();
   if (auth) {
-    // Retorna o usuário logado para exibição
     const cookieStore = await cookies();
     const sessionCookie = cookieStore.get("vt_session");
     const username = sessionCookie?.value.split("|")[0] || "admin";

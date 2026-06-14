@@ -107,9 +107,9 @@ export const companyConfig: CompanyConfig = {
       coordinates: { x: 80, y: 25 }
     },
     {
-      name: "Coronel Xavier Chaves",
-      description: "Cidade pacata que abriga o alambique mais antigo do Brasil em funcionamento contínuo.",
-      coordinates: { x: 22, y: 35 }
+      name: "Resende Costa",
+      description: "Capital do artesanato têxtil, famosa por suas lojas e produção tradicional em tear manual de tapetes e colchas.",
+      coordinates: { x: 20, y: 28 }
     },
     {
       name: "Campo das Vertentes",
@@ -316,7 +316,7 @@ export const companyConfig: CompanyConfig = {
     {
       title: "Turismo no Campo das Vertentes - Roteiro Regional",
       slug: "turismo-no-campo-das-vertentes",
-      description: "Conheça o Campo das Vertentes: São João del Rei, Tiradentes, Bichinho, Prados, Coronel Xavier Chaves. Arte, natureza e culinária mineira.",
+      description: "Conheça o Campo das Vertentes: São João del Rei, Tiradentes, Bichinho, Prados, Resende Costa. Arte, natureza e culinária mineira.",
       keywords: ["campo das vertentes turismo", "cidades historicas de minas", "bichinho mg o que fazer", "prados mg turismo"]
     },
     {

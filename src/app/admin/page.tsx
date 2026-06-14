@@ -497,7 +497,8 @@ export default function AdminPage() {
                   onCreate={() => { 
                     setEditingItem({
                       title: "", slug: "", duration: "", difficulty: "Leve", category: "historico",
-                      shortDescription: "", description: "", included: [], image: "", faqCategory: "geral"
+                      shortDescription: "", description: "", included: [], image: "", faqCategory: "geral",
+                      gallery: []
                     });
                     setIsCreating(true);
                   }}
@@ -1090,6 +1091,48 @@ function ToursTab({
               </li>
             ))}
           </ul>
+        </div>
+
+        {/* GALERIA DE FOTOS */}
+        <div className="md:col-span-2 border-t border-white/5 pt-4">
+          <label className="block text-xs font-semibold text-gray-400 mb-1.5">Galeria de Imagens do Roteiro (Exibida no detalhe do passeio)</label>
+          <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 mb-3">
+            {(formData.gallery || []).map((imgUrl: string, idx: number) => (
+              <div key={idx} className="relative aspect-video bg-[#070A13] border border-white/10 rounded-xl overflow-hidden group">
+                <img src={imgUrl} alt={`Galeria ${idx}`} className="w-full h-full object-cover" />
+                <button
+                  type="button"
+                  onClick={() => {
+                    const newGallery = [...(formData.gallery || [])];
+                    newGallery.splice(idx, 1);
+                    updateField("gallery", newGallery);
+                  }}
+                  className="absolute top-1.5 right-1.5 p-1 bg-red-600 hover:bg-red-700 text-white rounded-full opacity-80 hover:opacity-100 transition shadow-md cursor-pointer"
+                >
+                  <X className="w-3.5 h-3.5" />
+                </button>
+              </div>
+            ))}
+            
+            {/* Botão de upload de nova imagem na galeria */}
+            <div className="relative aspect-video bg-[#070A13] hover:bg-white/5 border border-dashed border-white/20 hover:border-amber-500 rounded-xl flex flex-col items-center justify-center cursor-pointer transition group">
+              <input
+                type="file"
+                accept="image/*"
+                onChange={(e) => {
+                  if (e.target.files && e.target.files.length > 0) {
+                    onImageUpload(e, (url) => {
+                      const newGallery = [...(formData.gallery || []), url];
+                      updateField("gallery", newGallery);
+                    });
+                  }
+                }}
+                className="absolute inset-0 opacity-0 cursor-pointer"
+              />
+              <Plus className="w-6 h-6 text-gray-400 group-hover:text-amber-500 mb-1" />
+              <span className="text-[10px] text-gray-400">Nova Foto</span>
+            </div>
+          </div>
         </div>
       </div>
     </form>

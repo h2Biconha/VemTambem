@@ -41,10 +41,10 @@ export default function InteractiveMap() {
       link: "/experiencias/roteiro-personalizado",
       type: "Cultural"
     },
-    "Coronel Xavier Chaves": {
-      title: "Tour do Alambique mais Antigo",
-      link: "/experiencias/city-tour-historico",
-      type: "Histórico & Sabores"
+    "Resende Costa": {
+      title: "Roteiro de Tear & Artesanato",
+      link: "/experiencias/roteiro-personalizado",
+      type: "Cultural & Compras"
     },
     "Campo das Vertentes": {
       title: "Roteiro Personalizado Completo",
@@ -81,13 +81,30 @@ export default function InteractiveMap() {
               strokeWidth="3"
               strokeLinecap="round"
             />
+            {/* Estrada Real (Caminho Histórico) */}
+            <path
+              id="estrada-real"
+              d="M 18,25 C 22,35 28,45 35,55 C 45,62 58,54 65,45 C 70,38 68,34 70,32 C 72,30 76,28 82,23"
+              fill="none"
+              stroke="rgba(180, 83, 9, 0.25)"
+              strokeWidth="1.2"
+              strokeDasharray="2,3"
+              strokeLinecap="round"
+            />
+            {/* Rótulo da Estrada Real */}
+            <text fill="rgba(180, 83, 9, 0.4)" fontSize="2" fontWeight="bold" letterSpacing="0.1em" className="font-serif italic">
+              <textPath href="#estrada-real" startOffset="30%">
+                ESTRADA REAL
+              </textPath>
+            </text>
+
             {/* Estradas de ligação simbólicas */}
             <line x1="35" y1="55" x2="26" y2="49" stroke="rgba(27, 67, 50, 0.1)" strokeWidth="0.5" />
             <line x1="35" y1="55" x2="50" y2="40" stroke="rgba(27, 67, 50, 0.1)" strokeWidth="0.5" />
             <line x1="50" y1="40" x2="65" y2="45" stroke="rgba(27, 67, 50, 0.1)" strokeWidth="0.5" />
             <line x1="65" y1="45" x2="70" y2="32" stroke="rgba(27, 67, 50, 0.1)" strokeWidth="0.5" />
             <line x1="70" y1="32" x2="80" y2="25" stroke="rgba(27, 67, 50, 0.1)" strokeWidth="0.5" />
-            <line x1="35" y1="55" x2="22" y2="35" stroke="rgba(27, 67, 50, 0.1)" strokeWidth="0.5" />
+            <line x1="35" y1="55" x2="20" y2="28" stroke="rgba(27, 67, 50, 0.1)" strokeWidth="0.5" />
             <line x1="35" y1="55" x2="50" y2="80" stroke="rgba(27, 67, 50, 0.1)" strokeWidth="0.5" />
           </svg>
 

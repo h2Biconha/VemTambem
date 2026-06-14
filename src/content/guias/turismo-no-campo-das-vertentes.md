@@ -1,7 +1,7 @@
 ---
 title: Turismo no Campo das Vertentes: Roteiro Regional Completo
 slug: turismo-no-campo-das-vertentes
-excerpt: Explore o circuito histórico das Vertentes: São João del Rei, Tiradentes, Bichinho, Prados e Coronel Xavier Chaves.
+excerpt: Explore o circuito histórico das Vertentes: São João del Rei, Tiradentes, Bichinho, Prados e Resende Costa.
 date: 08 de Junho de 2026
 readTime: 6 min de leitura
 image: /images/guides/vertentes.jpg
@@ -19,4 +19,4 @@ O roteiro perfeito pela região inclui:
 *   **Tiradentes:** Charme, calmaria e hospedagens de alto nível para casais.
 *   **Bichinho (Vitoriano Veloso):** Distrito artístico repleto de oficinas de artesãos, móveis de madeira de demolição, esculturas e a famosa Oficina de Agosto.
 *   **Prados:** Famosa pela produção de peças de artesanato em madeira (como os tradicionais leões esculpidos) e artigos em couro.
-*   **Coronel Xavier Chaves:** Onde se localiza o Alambique do Engenho Boa Vista, o mais antigo em funcionamento contínuo no Brasil, pertencente à família de Tiradentes.
+*   **Resende Costa:** Capital do artesanato têxtil, famosa por sua imensa produção de colchas, tapetes e peças tecidas em teares manuais.

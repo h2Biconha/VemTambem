@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { isAuthenticated } from "../check/route";
+import { revalidatePath } from "next/cache";
 import fs from "fs";
 import path from "path";
 
@@ -31,6 +32,7 @@ async function saveFileToGithubOrDisk(relativePath: string, content: string) {
             Authorization: `token ${token}`,
             Accept: "application/vnd.github.v3+json",
           },
+          cache: "no-store",
         }
       );
       if (getFileRes.ok) {
@@ -122,6 +124,14 @@ export async function POST(request: NextRequest) {
     }
 
     const result = await saveFileToGithubOrDisk(relativePath, fileContent);
+    
+    // Purge static cache to ensure updates are served on the next visit
+    try {
+      revalidatePath("/", "layout");
+    } catch (e) {
+      console.error("Revalidation error:", e);
+    }
+
     return NextResponse.json(result);
   } catch (error: any) {
     return NextResponse.json({ error: error.message }, { status: 500 });

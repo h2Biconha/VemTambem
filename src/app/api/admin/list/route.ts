@@ -1,11 +1,9 @@
 import { NextRequest, NextResponse } from "next/server";
 import { isAuthenticated } from "../check/route";
-import fs from "fs";
-import path from "path";
+import { getAdminFile, getAdminDirectory } from "@/lib/admin";
 
-// Helper for parsing raw markdown
-function parseRawMarkdown(filePath: string) {
-  const content = fs.readFileSync(filePath, "utf-8");
+// Helper for parsing raw markdown content string
+function parseRawMarkdownContent(content: string) {
   const parts = content.split("---");
   let metadata: Record<string, any> = {};
   let body = content;
@@ -44,53 +42,61 @@ export async function GET(request: NextRequest) {
 
   try {
     // 1. Company config
-    const companyPath = path.join(process.cwd(), "src/content/company.json");
-    const company = JSON.parse(fs.readFileSync(companyPath, "utf-8"));
+    const companyContent = await getAdminFile("src/content/company.json");
+    const company = JSON.parse(companyContent);
 
     // 2. FAQs
-    const faqsPath = path.join(process.cwd(), "src/content/faqs.json");
-    const faqs = JSON.parse(fs.readFileSync(faqsPath, "utf-8"));
+    const faqsContent = await getAdminFile("src/content/faqs.json");
+    const faqs = JSON.parse(faqsContent);
 
     // 3. Testimonials
-    const testimonialsPath = path.join(process.cwd(), "src/content/testimonials.json");
-    const testimonials = JSON.parse(fs.readFileSync(testimonialsPath, "utf-8"));
+    const testimonialsContent = await getAdminFile("src/content/testimonials.json");
+    const testimonials = JSON.parse(testimonialsContent);
 
     // 4. Experiences (Passeios)
-    const expDir = path.join(process.cwd(), "src/content/experiencias");
-    const expFiles = fs.readdirSync(expDir).filter(f => f.endsWith(".json"));
-    const experiences = expFiles.map(file => {
-      return JSON.parse(fs.readFileSync(path.join(expDir, file), "utf-8"));
-    });
+    const expFiles = await getAdminDirectory("src/content/experiencias");
+    const experiences = await Promise.all(
+      expFiles
+        .filter(f => f.name.endsWith(".json"))
+        .map(async (file) => {
+          const content = await getAdminFile(file.relativePath);
+          return JSON.parse(content);
+        })
+    );
 
     // 5. Blog
-    const blogDir = path.join(process.cwd(), "src/content/blog");
     let blogPosts: any[] = [];
-    if (fs.existsSync(blogDir)) {
-      const blogFiles = fs.readdirSync(blogDir).filter(f => f.endsWith(".md"));
-      blogPosts = blogFiles.map(file => {
-        const parsed = parseRawMarkdown(path.join(blogDir, file));
-        return {
-          slug: file.replace(".md", ""),
-          metadata: parsed.metadata,
-          body: parsed.body
-        };
-      });
-    }
+    const blogFiles = await getAdminDirectory("src/content/blog");
+    blogPosts = await Promise.all(
+      blogFiles
+        .filter(f => f.name.endsWith(".md"))
+        .map(async (file) => {
+          const content = await getAdminFile(file.relativePath);
+          const parsed = parseRawMarkdownContent(content);
+          return {
+            slug: file.name.replace(".md", ""),
+            metadata: parsed.metadata,
+            body: parsed.body
+          };
+        })
+    );
 
     // 6. Guias (SEO Local)
-    const guiasDir = path.join(process.cwd(), "src/content/guias");
     let guides: any[] = [];
-    if (fs.existsSync(guiasDir)) {
-      const guiasFiles = fs.readdirSync(guiasDir).filter(f => f.endsWith(".md"));
-      guides = guiasFiles.map(file => {
-        const parsed = parseRawMarkdown(path.join(guiasDir, file));
-        return {
-          slug: file.replace(".md", ""),
-          metadata: parsed.metadata,
-          body: parsed.body
-        };
-      });
-    }
+    const guiasFiles = await getAdminDirectory("src/content/guias");
+    guides = await Promise.all(
+      guiasFiles
+        .filter(f => f.name.endsWith(".md"))
+        .map(async (file) => {
+          const content = await getAdminFile(file.relativePath);
+          const parsed = parseRawMarkdownContent(content);
+          return {
+            slug: file.name.replace(".md", ""),
+            metadata: parsed.metadata,
+            body: parsed.body
+          };
+        })
+    );
 
     return NextResponse.json({
       company,
