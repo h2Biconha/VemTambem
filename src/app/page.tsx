@@ -240,9 +240,13 @@ export default async function HomePage() {
                 className="bg-slate-50 border border-slate-100 rounded-3xl overflow-hidden flex flex-col justify-between hover:shadow-lg transition-all duration-300 group"
               >
                 <div className="h-48 bg-primary/10 relative flex items-center justify-center overflow-hidden border-b border-slate-100">
-                  <div className="absolute inset-0 bg-gradient-to-t from-primary/30 to-transparent z-0" />
-                  <Compass className="h-12 w-12 text-primary/30 group-hover:scale-110 group-hover:rotate-12 transition duration-300 relative z-10" />
-                  <span className="absolute bottom-4 left-4 bg-white/90 text-primary text-[10px] font-bold px-2.5 py-1 rounded-md shadow-sm z-10 uppercase">
+                  <img
+                    src={route.image}
+                    alt={route.title}
+                    className="absolute inset-0 w-full h-full object-cover transition duration-500 group-hover:scale-105"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-primary/50 to-transparent z-10" />
+                  <span className="absolute bottom-4 left-4 bg-white/90 text-primary text-[10px] font-bold px-2.5 py-1 rounded-md shadow-sm z-20 uppercase">
                     {route.duration}
                   </span>
                 </div>
@@ -385,10 +389,14 @@ export default async function HomePage() {
                 className="bg-slate-50 border border-slate-100 rounded-3xl overflow-hidden shadow-sm hover:shadow-md transition flex flex-col group"
               >
                 <div className="h-64 bg-primary/5 relative flex items-center justify-center overflow-hidden">
-                  <div className="absolute inset-0 bg-primary/20 opacity-0 group-hover:opacity-100 transition duration-300 z-10 flex items-center justify-center text-white font-semibold gap-1.5 text-sm">
+                  <img
+                    src={post.imageUrl}
+                    alt={post.caption}
+                    className="absolute inset-0 w-full h-full object-cover transition duration-300 group-hover:scale-105"
+                  />
+                  <div className="absolute inset-0 bg-primary/30 opacity-0 group-hover:opacity-100 transition duration-300 z-10 flex items-center justify-center text-white font-semibold gap-1.5 text-sm backdrop-blur-[2px]">
                     <InstagramIcon className="h-5 w-5" /> Ver no Instagram
                   </div>
-                  <Compass className="h-10 w-10 text-primary/25 relative z-0" />
                 </div>
                 
                 <div className="p-4 text-left space-y-2 flex-grow flex flex-col justify-between">

@@ -47,9 +47,13 @@ export default function ExperiencesFilter({ experiences }: { experiences: Experi
             className="bg-white border border-slate-100 rounded-3xl overflow-hidden shadow-sm hover:shadow-md transition-all duration-300 flex flex-col justify-between group"
           >
             <div className="h-52 bg-primary/10 relative flex items-center justify-center overflow-hidden border-b border-slate-100">
-              <div className="absolute inset-0 bg-gradient-to-t from-primary/30 to-transparent z-0" />
-              <Compass className="h-12 w-12 text-primary/30 group-hover:scale-110 group-hover:rotate-12 transition duration-300 relative z-10" />
-              <span className="absolute bottom-4 left-4 bg-white/90 text-primary text-[10px] font-bold px-2.5 py-1 rounded-md shadow-sm z-10 uppercase">
+              <img
+                src={route.image}
+                alt={route.title}
+                className="absolute inset-0 w-full h-full object-cover transition duration-500 group-hover:scale-105"
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-primary/50 to-transparent z-10" />
+              <span className="absolute bottom-4 left-4 bg-white/90 text-primary text-[10px] font-bold px-2.5 py-1 rounded-md shadow-sm z-20 uppercase">
                 {route.duration}
               </span>
             </div>
