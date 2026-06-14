@@ -1,0 +1,126 @@
+import { NextRequest, NextResponse } from "next/server";
+import { isAuthenticated } from "../check/route";
+import fs from "fs";
+import path from "path";
+
+async function saveFileToGithubOrDisk(relativePath: string, content: string) {
+  const isDev = process.env.NODE_ENV === "development";
+  const token = process.env.GITHUB_TOKEN;
+  
+  if (isDev || !token) {
+    const fullPath = path.join(process.cwd(), relativePath);
+    const dir = path.dirname(fullPath);
+    if (!fs.existsSync(dir)) {
+      fs.mkdirSync(dir, { recursive: true });
+    }
+    fs.writeFileSync(fullPath, content, "utf-8");
+    return { success: true, mode: "local" };
+  } else {
+    const repo = "h2Biconha/VemTambem";
+    const branch = "main";
+    let sha: string | undefined = undefined;
+    
+    try {
+      const getFileRes = await fetch(
+        `https://api.github.com/repos/${repo}/contents/${relativePath}?ref=${branch}`,
+        {
+          headers: {
+            Authorization: `token ${token}`,
+            Accept: "application/vnd.github.v3+json",
+          },
+        }
+      );
+      if (getFileRes.ok) {
+        const fileData = await getFileRes.json();
+        sha = fileData.sha;
+      }
+    } catch (e) {
+      // Ignora, arquivo novo
+    }
+
+    const body = {
+      message: `Admin Update: ${relativePath}`,
+      content: Buffer.from(content, "utf-8").toString("base64"),
+      branch,
+      sha,
+    };
+
+    const putRes = await fetch(
+      `https://api.github.com/repos/${repo}/contents/${relativePath}`,
+      {
+        method: "PUT",
+        headers: {
+          Authorization: `token ${token}`,
+          Accept: "application/vnd.github.v3+json",
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify(body),
+      }
+    );
+
+    if (!putRes.ok) {
+      const errText = await putRes.text();
+      throw new Error(`Erro do GitHub API: ${errText}`);
+    }
+
+    return { success: true, mode: "github" };
+  }
+}
+
+function buildMarkdownString(metadata: Record<string, string>, body: string) {
+  let header = "---\n";
+  for (const [key, val] of Object.entries(metadata)) {
+    // Evita aspas duplicadas escapando
+    const escaped = String(val).replace(/"/g, '\\"');
+    header += `${key}: "${escaped}"\n`;
+  }
+  header += "---\n";
+  return header + body;
+}
+
+export async function POST(request: NextRequest) {
+  const auth = await isAuthenticated();
+  if (!auth) {
+    return NextResponse.json({ error: "Não autorizado" }, { status: 401 });
+  }
+
+  try {
+    const { type, slug, content } = await request.json();
+
+    let relativePath = "";
+    let fileContent = "";
+
+    if (type === "company") {
+      relativePath = "src/content/company.json";
+      fileContent = JSON.stringify(content, null, 2);
+    } else if (type === "faqs") {
+      relativePath = "src/content/faqs.json";
+      fileContent = JSON.stringify(content, null, 2);
+    } else if (type === "testimonials") {
+      relativePath = "src/content/testimonials.json";
+      fileContent = JSON.stringify(content, null, 2);
+    } else if (type === "experience") {
+      if (!slug) throw new Error("Slug é obrigatório para passeios");
+      relativePath = `src/content/experiencias/${slug}.json`;
+      fileContent = JSON.stringify(content, null, 2);
+    } else if (type === "blog") {
+      if (!slug) throw new Error("Slug é obrigatório para artigos do blog");
+      relativePath = `src/content/blog/${slug}.md`;
+      fileContent = buildMarkdownString(content.metadata, content.body);
+    } else if (type === "guide") {
+      if (!slug) throw new Error("Slug é obrigatório para guias");
+      relativePath = `src/content/guias/${slug}.md`;
+      fileContent = buildMarkdownString(content.metadata, content.body);
+    } else if (type === "credentials") {
+      relativePath = "src/content/admin-credentials.json";
+      fileContent = JSON.stringify(content, null, 2);
+    } else {
+      return NextResponse.json({ error: "Tipo de conteúdo desconhecido." }, { status: 400 });
+    }
+
+    const result = await saveFileToGithubOrDisk(relativePath, fileContent);
+    return NextResponse.json(result);
+  } catch (error: any) {
+    return NextResponse.json({ error: error.message }, { status: 500 });
+  }
+}
