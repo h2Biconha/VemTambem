@@ -63,3 +63,39 @@ body {
   -ms-overflow-style: none;  /* IE and Edge */
   scrollbar-width: none;  /* Firefox */
 }
+
+/* ==========================================
+   Google Translate Widget Oculto & Premium i18n
+   ========================================== */
+
+/* Oculta o banner superior padrão de tradução e popups */
+.goog-te-banner-frame.skiptranslate,
+.goog-te-banner-frame,
+.goog-te-banner,
+.goog-tooltip,
+.goog-tooltip:hover,
+#goog-gt-tt,
+.goog-te-balloon-frame,
+iframe.goog-te-banner-frame {
+  display: none !important;
+  visibility: hidden !important;
+}
+
+/* Impede o deslocamento superior que o Google injeta no topo do body */
+body {
+  top: 0px !important;
+  position: static !important;
+}
+
+/* Oculta o container de tradução padrão */
+#google_translate_element {
+  display: none !important;
+  height: 0px !important;
+  overflow: hidden !important;
+}
+
+/* Garante que o menu do Google Translate e widgets fiquem invisíveis */
+.skiptranslate {
+  display: none !important;
+}
+

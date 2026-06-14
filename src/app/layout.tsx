@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Playfair_Display, Outfit } from "next/font/google";
+import Script from "next/script";
 import "./globals.css";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
@@ -147,7 +148,6 @@ export default function RootLayout({
             `
           }}
         />
-
         {/* Microsoft Clarity */}
         <script
           dangerouslySetInnerHTML={{
@@ -160,8 +160,33 @@ export default function RootLayout({
             `
           }}
         />
+
+        {/* Integração com o Google Translate */}
+        <Script
+          id="google-translate-init"
+          strategy="beforeInteractive"
+          dangerouslySetInnerHTML={{
+            __html: `
+              function googleTranslateElementInit() {
+                new google.translate.TranslateElement({
+                  pageLanguage: 'pt',
+                  includedLanguages: 'pt,en,es,fr',
+                  layout: google.translate.TranslateElement.InlineLayout.SIMPLE,
+                  autoDisplay: false
+                }, 'google_translate_element');
+              }
+            `
+          }}
+        />
+        <Script
+          src="//translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"
+          strategy="afterInteractive"
+        />
       </head>
       <body className="min-h-full flex flex-col font-sans bg-beige-light text-charcoal">
+        {/* Div âncora oculta requerida pelo Google Translate */}
+        <div id="google_translate_element" style={{ display: 'none' }} />
+        
         <ModalProvider>
           <Header />
           <main className="flex-grow pt-20">

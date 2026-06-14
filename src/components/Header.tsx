@@ -6,6 +6,7 @@ import { usePathname } from "next/navigation";
 import { Menu, X, Compass } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 import { useModal } from "@/context/ModalContext";
+import LanguageSelector from "./LanguageSelector";
 
 export default function Header() {
   const pathname = usePathname();
@@ -73,6 +74,7 @@ export default function Header() {
 
             {/* Desktop CTA */}
             <div className="hidden md:flex items-center gap-4">
+              <LanguageSelector />
               <button
                 onClick={openRoteiroModal}
                 className="bg-primary hover:bg-primary-light text-white hover:text-accent font-bold py-2.5 px-5 rounded-xl text-sm transition-all duration-300 shadow-sm hover:shadow-md cursor-pointer"
@@ -153,7 +155,10 @@ export default function Header() {
                 })}
               </nav>
 
-              <div className="mt-auto">
+              <div className="mt-auto space-y-4">
+                <div className="flex justify-center border-t border-slate-100 pt-4">
+                  <LanguageSelector />
+                </div>
                 <button
                   onClick={() => {
                     setIsMobileMenuOpen(false);
