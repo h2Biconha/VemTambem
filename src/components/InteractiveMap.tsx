@@ -16,6 +16,11 @@ export default function InteractiveMap() {
       link: "/experiencias/caca-ao-tesouro",
       type: "Histórico & Familiar"
     },
+    "Serra do Lenheiro": {
+      title: "Experiência Serra do Lenheiro",
+      link: "/experiencias/serra-do-lenheiro",
+      type: "Ecoturismo e Arqueologia"
+    },
     "Serra de São José": {
       title: "Experiência Serra de São José",
       link: "/experiencias/serra-de-sao-jose",
@@ -77,6 +82,7 @@ export default function InteractiveMap() {
               strokeLinecap="round"
             />
             {/* Estradas de ligação simbólicas */}
+            <line x1="35" y1="55" x2="26" y2="49" stroke="rgba(27, 67, 50, 0.1)" strokeWidth="0.5" />
             <line x1="35" y1="55" x2="50" y2="40" stroke="rgba(27, 67, 50, 0.1)" strokeWidth="0.5" />
             <line x1="50" y1="40" x2="65" y2="45" stroke="rgba(27, 67, 50, 0.1)" strokeWidth="0.5" />
             <line x1="65" y1="45" x2="70" y2="32" stroke="rgba(27, 67, 50, 0.1)" strokeWidth="0.5" />

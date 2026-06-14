@@ -82,6 +82,11 @@ export const companyConfig: CompanyConfig = {
       coordinates: { x: 35, y: 55 }
     },
     {
+      name: "Serra do Lenheiro",
+      description: "Monumento geológico e arqueológico de São João del Rei, famoso por suas formações rochosas esculpidas e pinturas rupestres pré-históricas.",
+      coordinates: { x: 26, y: 49 }
+    },
+    {
       name: "Serra de São José",
       description: "Uma imponente barreira de quartzito que abriga trilhas, cachoeiras e altíssima biodiversidade.",
       coordinates: { x: 50, y: 40 }
@@ -193,6 +198,32 @@ export const companyConfig: CompanyConfig = {
         {
           question: "O que é obrigatório levar?",
           answer: "Recomendamos calçado fechado antiderrapante (tênis ou bota de trilha), protetor solar, repelente, boné e uma jaqueta corta-vento leve."
+        }
+      ]
+    },
+    {
+      title: "Experiência Serra do Lenheiro",
+      slug: "serra-do-lenheiro",
+      duration: "3 a 4 horas (Meio período)",
+      difficulty: "Leve a Moderada",
+      category: "ecoturismo",
+      shortDescription: "Descubra pinturas rupestres de 6.000 anos, formações rochosas exuberantes e a bela vista panorâmica da cidade.",
+      description: "A Serra do Lenheiro é um verdadeiro monumento arqueológico e geológico a céu aberto em São João del Rei. Conhecida por suas imponentes formações rochosas de quartzito que formam muralhas esculpidas pelo tempo, a serra abriga sítios arqueológicos com pinturas rupestres pré-históricas de mais de 6.000 anos. Nessa experiência exclusiva, caminhamos por trilhas de fácil acesso, apreciamos a vegetação de cerrado mineiro de altitude e desfrutamos do topo da serra com uma incrível vista panorâmica de toda a região histórica. Ideal para os amantes de história, fotografia e caminhadas na natureza.",
+      included: [
+        "Condutor credenciado especialista em arqueologia e geologia regional",
+        "Seguro de aventura individual e kit de primeiros socorros",
+        "Visita guiada aos painéis de pinturas rupestres milenares",
+        "Lanche leve artesanal de trilha e água potável"
+      ],
+      image: "/images/lenheiro.png",
+      faq: [
+        {
+          question: "Qual o nível de condicionamento físico necessário?",
+          answer: "O nível varia de leve a moderado. Caminhamos por trilhas tranquilas sobre rochas de quartzito, com algumas subidas leves. É acessível para a maioria das pessoas."
+        },
+        {
+          question: "O que é obrigatório levar?",
+          answer: "Recomendamos calçado fechado com boa aderência, protetor solar, repelente, boné, água e câmera ou celular para tirar fotos."
         }
       ]
     },
