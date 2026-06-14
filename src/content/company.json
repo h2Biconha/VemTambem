@@ -1,0 +1,43 @@
+{
+  "name": "Vem Também Turismo",
+  "slogan": "Descubra Minas com quem vive a região.",
+  "description": "Especialistas em turismo de experiência em São João del Rei e na Serra de São José. Oferecemos roteiros históricos, ecoturismo e atividades exclusivas para famílias com suporte completo.",
+  "whatsappNumber": "5532999998888",
+  "whatsappLink": "https://wa.me/5532999998888",
+  "whatsappMessageDefault": "Olá! Gostaria de planejar meu roteiro com a Vem Também.",
+  "email": "contato@vemtambemturismo.com.br",
+  "phone": "+55 (32) 99999-8888",
+  "instagram": "https://instagram.com/vemtambemturismo",
+  "instagramUser": "@vemtambemturismo",
+  "tripAdvisor": "https://tripadvisor.com",
+  "googleRating": {
+    "score": 4.9,
+    "count": 128
+  },
+  "instagramFeed": [
+    {
+      "id": "ig_post_1",
+      "imageUrl": "/images/instagram/post1.jpg",
+      "postUrl": "https://instagram.com/p/mock1",
+      "caption": "Crianças se divertindo na Caça ao Tesouro Vem Também no centro histórico de São João del Rei! Aprendizado, cultura e muita diversão longe das telas. 🗺️✨ #SaoJoaoDelRei #TurismoFamiliar #MinasGerais"
+    },
+    {
+      "id": "ig_post_2",
+      "imageUrl": "/images/instagram/post2.jpg",
+      "postUrl": "https://instagram.com/p/mock2",
+      "caption": "O nascer do sol dourado refletindo nos paredões da Serra de São José. Um convite irrecusável para quem ama trilhas, ar puro e a exuberância da natureza mineira. ⛰️☀️ #Ecoturismo #SerraDeSaoJose #Trilhas"
+    },
+    {
+      "id": "ig_post_3",
+      "imageUrl": "/images/instagram/post3.jpg",
+      "postUrl": "https://instagram.com/p/mock3",
+      "caption": "Os detalhes da arte sacra na Igreja de São Francisco de Assis. Nossos guias especialistas revelam as histórias e símbolos ocultos no barroco mineiro. ⛪🎨 #ArteSacra #TurismoCultural #HistoriaDoBrasil"
+    },
+    {
+      "id": "ig_post_4",
+      "imageUrl": "/images/instagram/post4.jpg",
+      "postUrl": "https://instagram.com/p/mock4",
+      "caption": "Maria Fumaça apitando e partindo para mais uma jornada cheia de charme entre São João del Rei e Tiradentes. Já reservou seu bilhete com o nosso suporte concierge? 🚂💨 #MariaFumaca #Tiradentes #VemTambem"
+    }
+  ]
+}

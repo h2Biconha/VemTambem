@@ -1,0 +1,152 @@
+backend:
+  name: github
+  repo: seu-usuario-github/nome-do-repositorio # Substitua pelo seu usuário e repositório do GitHub após criá-lo
+  branch: main
+  auth_endpoint: /api/auth
+
+media_folder: public/images
+public_folder: /images
+
+collections:
+  - name: company
+    label: Configurações Gerais
+    delete: false
+    editor:
+      preview: false
+    files:
+      - name: info
+        label: Informações e Contatos da Agência
+        file: src/content/company.json
+        fields:
+          - { label: "Nome da Empresa", name: name, widget: string }
+          - { label: "Slogan / Frase de Impacto", name: slogan, widget: string }
+          - { label: "Descrição Institucional (SEO)", name: description, widget: text }
+          - { label: "Número do WhatsApp (Apenas Números com DDD)", name: whatsappNumber, widget: string }
+          - { label: "Link Completo do WhatsApp", name: whatsappLink, widget: string }
+          - { label: "Mensagem Padrão do WhatsApp", name: whatsappMessageDefault, widget: string }
+          - { label: "E-mail Oficial", name: email, widget: string }
+          - { label: "Telefone de Exibição", name: phone, widget: string }
+          - { label: "Instagram Link", name: instagram, widget: string }
+          - { label: "Instagram Usuário (Com @)", name: instagramUser, widget: string }
+          - { label: "TripAdvisor Link", name: tripAdvisor, widget: string }
+          - name: googleRating
+            label: Avaliação do Google (Meu Negócio)
+            widget: object
+            fields:
+              - { label: "Nota Média (Ex: 4.9)", name: score, widget: number, value_type: float }
+              - { label: "Total de Avaliações", name: count, widget: number }
+
+  - name: faqs
+    label: Central de FAQs Reutilizáveis
+    delete: false
+    editor:
+      preview: false
+    files:
+      - name: database
+        label: Banco Geral de Perguntas Frequentes
+        file: src/content/faqs.json
+        fields:
+          - name: faqs
+            label: Lista de FAQs
+            widget: list
+            fields:
+              - { label: "Identificador (Ex: faq_10)", name: id, widget: string }
+              - name: category
+                label: Categoria de Exibição
+                widget: select
+                options: ["geral", "caca-ao-tesouro", "serra", "maria-fumaca"]
+              - { label: "Pergunta", name: question, widget: string }
+              - { label: "Resposta Completa", name: answer, widget: text }
+
+  - name: testimonials
+    label: Depoimentos (Prova Social)
+    delete: false
+    editor:
+      preview: false
+    files:
+      - name: database
+        label: Banco de Avaliações dos Clientes
+        file: src/content/testimonials.json
+        fields:
+          - name: testimonials
+            label: Lista de Depoimentos
+            widget: list
+            fields:
+              - { label: "Nome do Cliente", name: name, widget: string }
+              - name: type
+                label: Tipo de Grupo
+                widget: select
+                options: ["familia", "casal", "cultural", "grupo"]
+              - { label: "Nota (Estrelas de 1 a 5)", name: rating, widget: number, min: 1, max: 5 }
+              - { label: "Depoimento / Comentário", name: comment, widget: text }
+              - { label: "Data / Período da Viagem", name: date, widget: string }
+              - { label: "Letra Inicial do Nome (Avatar)", name: avatarLetter, widget: string }
+
+  - name: blog
+    label: Artigos do Blog
+    label_singular: Artigo
+    folder: src/content/blog
+    create: true
+    slug: "{{slug}}"
+    fields:
+      - { label: "Título do Artigo", name: title, widget: string }
+      - { label: "Slug da URL (Único, ex: o-que-fazer-em-sjdr)", name: slug, widget: string }
+      - { label: "Resumo / Excerpt (SEO)", name: excerpt, widget: text }
+      - { label: "Data de Publicação", name: date, widget: string }
+      - { label: "Tempo de Leitura (Ex: 5 min de leitura)", name: readTime, widget: string }
+      - name: category
+        label: Categoria do Post
+        widget: select
+        options: ["sao-joao-del-rei", "tiradentes", "serra-de-sao-jose", "familiar", "gastronomia", "ecoturismo"]
+      - { label: "Imagem de Destaque", name: image, widget: image }
+      - name: relatedRouteSlug
+        label: Roteiro Relacionado (Para sugerir no CTA do meio)
+        widget: select
+        options: ["caca-ao-tesouro", "city-tour-historico", "serra-de-sao-jose", "turismo-religioso", "roteiro-personalizado", "turismo-familias"]
+      - { label: "Palavras-chave (Separadas por vírgula)", name: keywords, widget: string }
+      - { label: "Texto do Artigo (Corpo)", name: body, widget: markdown }
+
+  - name: guias
+    label: Guias de SEO Local
+    label_singular: Guia Local
+    folder: src/content/guias
+    create: true
+    slug: "{{slug}}"
+    fields:
+      - { label: "Título do Guia", name: title, widget: string }
+      - { label: "Slug da URL", name: slug, widget: string }
+      - { label: "Resumo / Excerpt (SEO)", name: excerpt, widget: text }
+      - { label: "Data de Publicação", name: date, widget: string }
+      - { label: "Tempo de Leitura", name: readTime, widget: string }
+      - { label: "Imagem Principal", name: image, widget: image }
+      - name: relatedRouteSlug
+        label: Roteiro Relacionado no Rodapé
+        widget: select
+        options: ["caca-ao-tesouro", "city-tour-historico", "serra-de-sao-jose", "turismo-religioso", "roteiro-personalizado", "turismo-familias"]
+      - { label: "Palavras-chave (Separadas por vírgula)", name: keywords, widget: string }
+      - { label: "Texto do Guia (Corpo)", name: body, widget: markdown }
+
+  - name: experiencias
+    label: Passeios e Roteiros
+    label_singular: Passeio
+    folder: src/content/experiencias
+    create: true
+    slug: "{{slug}}"
+    format: json
+    fields:
+      - { label: "Título do Passeio", name: title, widget: string }
+      - { label: "Slug da URL", name: slug, widget: string }
+      - { label: "Duração Estimada (Ex: 2 a 4 horas)", name: duration, widget: string }
+      - { label: "Dificuldade (Ex: Leve, Moderada)", name: difficulty, widget: string }
+      - name: category
+        label: Categoria do Passeio
+        widget: select
+        options: ["historico", "ecoturismo", "familiar", "religioso", "customizado"]
+      - { label: "Resumo / Short Description (Cards)", name: shortDescription, widget: text }
+      - { label: "Descrição Detalhada da Experiência", name: description, widget: text }
+      - { label: "Itens Inclusos (Lista de benefícios)", name: included, widget: list, field: { label: "Benefício", name: item, widget: string } }
+      - { label: "Imagem Destaque", name: image, widget: image }
+      - name: faqCategory
+        label: Categoria de FAQ central vinculada
+        widget: select
+        options: ["geral", "caca-ao-tesouro", "serra", "maria-fumaca"]

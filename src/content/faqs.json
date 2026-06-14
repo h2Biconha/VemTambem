@@ -1,0 +1,56 @@
+[
+  {
+    "id": "faq_1",
+    "category": "geral",
+    "question": "Como funciona o suporte completo de concierge da Vem Também?",
+    "answer": "Oferecemos apoio integral desde antes da sua chegada. Auxiliamos na curadoria e indicação de pousadas, hotéis, melhores restaurantes e logística de transporte. Durante a viagem, fornecemos atendimento via WhatsApp em tempo real para tirar dúvidas sobre a cidade, clima e passeios."
+  },
+  {
+    "id": "faq_2",
+    "category": "geral",
+    "question": "Os roteiros são privados e personalizáveis?",
+    "answer": "Sim! Todos os nossos passeios e experiências são 100% privativos para o grupo contratante (seja você viajando sozinho, em casal ou em família). O ritmo do passeio, as paradas e as atrações são ajustados conforme o seu perfil e interesse."
+  },
+  {
+    "id": "faq_3",
+    "category": "caca-ao-tesouro",
+    "question": "Como funciona a Caça ao Tesouro com as crianças?",
+    "answer": "A Caça ao Tesouro é um passeio lúdico e educativo de 2 a 3 horas no centro histórico de São João del Rei. Munidas de um mapa antigo estilizado e pistas enigmáticas, as crianças lideram o grupo para desvendar mistérios reais da história do Brasil Colônia, ganhando uma recompensa no final."
+  },
+  {
+    "id": "faq_4",
+    "category": "geral",
+    "question": "Como realizo a reserva dos roteiros?",
+    "answer": "Como focamos em atendimento humano e sob medida, você pode clicar em qualquer botão do site para nos chamar no WhatsApp ou preencher o formulário rápido de Roteiro Personalizado. Conversaremos para ajustar as datas e detalhes antes do fechamento."
+  },
+  {
+    "id": "faq_5",
+    "category": "caca-ao-tesouro",
+    "question": "Para qual faixa etária é recomendada a Caça ao Tesouro?",
+    "answer": "A experiência é ideal para crianças de 4 a 12 anos, mas os desafios envolvem toda a família e divertem também os adultos."
+  },
+  {
+    "id": "faq_6",
+    "category": "caca-ao-tesouro",
+    "question": "O roteiro da Caça ao Tesouro exige muito esforço físico?",
+    "answer": "Não. Caminhamos pelo centro histórico de São João del Rei em ritmo leve, com paradas estratégicas à sombra e locais de descanso."
+  },
+  {
+    "id": "faq_7",
+    "category": "serra",
+    "question": "Qual o nível de condicionamento físico necessário para as trilhas na Serra?",
+    "answer": "Temos opções de roteiros que variam de caminhadas leves de 2km a travessias mais desafiadoras de 8km. Adaptamos o roteiro ao perfil do seu grupo."
+  },
+  {
+    "id": "faq_8",
+    "category": "serra",
+    "question": "O que é obrigatório levar para as trilhas da Serra?",
+    "answer": "Recomendamos calçado fechado antiderrapante (tênis ou bota de trilha), protetor solar, repelente, boné e uma jaqueta corta-vento leve."
+  },
+  {
+    "id": "faq_9",
+    "category": "maria-fumaca",
+    "question": "Nós precisamos comprar os bilhetes da Maria Fumaça?",
+    "answer": "Não. Nós realizamos a compra antecipada e a entrega dos bilhetes para o seu grupo, garantindo os melhores assentos e evitando as longas filas da bilheteria."
+  }
+]

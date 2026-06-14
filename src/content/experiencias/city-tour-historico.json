@@ -1,0 +1,17 @@
+{
+  "title": "City Tour Histórico São João del Rei",
+  "slug": "city-tour-historico",
+  "duration": "2 a 4 horas",
+  "difficulty": "Leve",
+  "category": "historico",
+  "shortDescription": "Uma viagem no tempo pelas ruas de pedra, casarões imperiais e igrejas barrocas da cidade.",
+  "description": "Acompanhado por historiadores e guias credenciados apaixonados pela região, você conhecerá a fundo os segredos da Inconfidência Mineira, os mistérios dos sinos que falam e a deslumbrante arte sacra colonial de São João del Rei. Um tour intimista e profundo que vai muito além de datas e nomes.",
+  "included": [
+    "Guia credenciado especialista em História e Arte Sacra",
+    "Entrada facilitada e agendamento prévio nos monumentos",
+    "Indicações exclusivas de gastronomia mineira tradicional",
+    "Apoio logístico e consultoria pré-chegada"
+  ],
+  "image": "/images/city-tour.jpg",
+  "faqCategory": "geral"
+}

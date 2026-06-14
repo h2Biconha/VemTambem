@@ -1,0 +1,17 @@
+{
+  "title": "Experiência Serra de São José",
+  "slug": "serra-de-sao-jose",
+  "duration": "Meio período ou Integral",
+  "difficulty": "Moderada (Trilhas na natureza)",
+  "category": "ecoturismo",
+  "shortDescription": "Caminhadas ecológicas seguras pela exuberante biodiversidade e mirantes da serra.",
+  "description": "Explore os encantos naturais da Serra de São José, uma das formações de quartzito mais importantes de Minas Gerais. Caminhe por trilhas de Mata Atlântica e Cerrado, descubra piscinas naturais e desfrute de vistas panorâmicas de tirar o fôlego, tudo com a segurança de guias locais experientes.",
+  "included": [
+    "Condutor local especialista em geologia, fauna e flora",
+    "Kit de primeiros socorros e seguro de aventura individual",
+    "Dicas de preparação e checklist de vestuário pré-trilha",
+    "Água potável e lanche de trilha com produtos artesanais locais"
+  ],
+  "image": "/images/serra.jpg",
+  "faqCategory": "serra"
+}

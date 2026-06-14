@@ -1,0 +1,17 @@
+{
+  "title": "Arte e Turismo Religioso",
+  "slug": "turismo-religioso",
+  "duration": "2 a 4 horas",
+  "difficulty": "Leve",
+  "category": "religioso",
+  "shortDescription": "A imersão definitiva na fé, arte barroca e tradições musicais setecentistas.",
+  "description": "Visita guiada detalhada às grandes catedrais e igrejas barrocas de São João del Rei, como a Catedral do Pilar e a Igreja de São Francisco de Assis. Descubra a evolução da talha dourada, a história do Mestre Aleijadinho e a fascinante tradição das orquestras coloniais que ainda tocam nas celebrações religiosas da cidade.",
+  "included": [
+    "Especialista em Arte Sacra Colonial",
+    "Acesso prioritário a acervos históricos",
+    "Guia impresso com detalhes arquitetônicos da região",
+    "Planejamento de horários alinhado a apresentações de órgãos históricos"
+  ],
+  "image": "/images/religioso.jpg",
+  "faqCategory": "geral"
+}

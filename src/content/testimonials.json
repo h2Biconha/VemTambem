@@ -1,0 +1,34 @@
+[
+  {
+    "name": "Mariana Costa",
+    "type": "familia",
+    "rating": 5,
+    "comment": "A Caça ao Tesouro foi a salvação da nossa viagem! Meus filhos de 6 e 9 anos ficaram fascinados decifrando as pistas e nem lembraram de celular. O guia foi super paciente e divertido. Super recomendo para quem viaja com crianças!",
+    "date": "Maio de 2026",
+    "avatarLetter": "M"
+  },
+  {
+    "name": "Rodrigo Alencar",
+    "type": "casal",
+    "rating": 5,
+    "comment": "Contratamos o Roteiro Personalizado de 3 dias e foi perfeito. O suporte de concierge nos indicou pousadas incríveis e restaurantes maravilhosos que não estão nos guias turísticos convencionais. A caminhada na Serra de São José com piquenique privativo foi inesquecível.",
+    "date": "Abril de 2026",
+    "avatarLetter": "R"
+  },
+  {
+    "name": "Ana Beatriz Ramos",
+    "type": "cultural",
+    "rating": 5,
+    "comment": "Sou professora de história e fiquei maravilhada com o nível de conhecimento do guia. O City Tour Histórico foi uma aula espetacular sobre a Inconfidência e a arquitetura das igrejas barrocas. Nada de informações superficiais. Profissionalismo puro!",
+    "date": "Junho de 2026",
+    "avatarLetter": "A"
+  },
+  {
+    "name": "Felipe e Carol",
+    "type": "grupo",
+    "rating": 5,
+    "comment": "Fizemos a travessia guiada na Serra de São José. Segurança total do início ao fim, explicações ricas sobre a flora local e mirantes surpresa com vistas sensacionais. Parabéns à equipe Vem Também pelo suporte excelente!",
+    "date": "Março de 2026",
+    "avatarLetter": "F"
+  }
+]
