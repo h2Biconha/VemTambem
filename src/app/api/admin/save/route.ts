@@ -3,6 +3,7 @@ import { isAuthenticated } from "../check/route";
 import { revalidatePath } from "next/cache";
 import { cookies } from "next/headers";
 import { getAdminFile } from "@/lib/admin";
+import { hashPassword, verifyCsrf } from "@/lib/security";
 import fs from "fs";
 import path from "path";
 
@@ -86,6 +87,11 @@ function buildMarkdownString(metadata: Record<string, string>, body: string) {
 }
 
 export async function POST(request: NextRequest) {
+  // CSRF Protection
+  if (!verifyCsrf(request)) {
+    return NextResponse.json({ error: "Requisição rejeitada por suspeita de CSRF." }, { status: 403 });
+  }
+
   const auth = await isAuthenticated();
   if (!auth) {
     return NextResponse.json({ error: "Não autorizado" }, { status: 401 });
@@ -145,8 +151,8 @@ export async function POST(request: NextRequest) {
         delete currentCreds[currentLoggedInUser];
       }
 
-      // Update/add credentials
-      currentCreds[content.username] = content.password;
+      // Update/add credentials (safely hashed with PBKDF2)
+      currentCreds[content.username] = hashPassword(content.password);
       fileContent = JSON.stringify(currentCreds, null, 2);
     } else {
       return NextResponse.json({ error: "Tipo de conteúdo desconhecido." }, { status: 400 });

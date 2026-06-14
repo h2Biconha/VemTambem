@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { isAuthenticated } from "../check/route";
 import { revalidatePath } from "next/cache";
+import { verifyCsrf } from "@/lib/security";
 import fs from "fs";
 import path from "path";
 
@@ -77,6 +78,11 @@ async function deleteFileFromGithubOrDisk(relativePath: string) {
 }
 
 export async function POST(request: NextRequest) {
+  // CSRF Protection
+  if (!verifyCsrf(request)) {
+    return NextResponse.json({ error: "Requisição rejeitada por suspeita de CSRF." }, { status: 403 });
+  }
+
   const auth = await isAuthenticated();
   if (!auth) {
     return NextResponse.json({ error: "Não autorizado" }, { status: 401 });

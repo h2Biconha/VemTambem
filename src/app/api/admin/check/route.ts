@@ -1,7 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { cookies } from "next/headers";
-import { getSessionToken } from "../login/route";
 import { getAdminFile } from "@/lib/admin";
+import { getSessionToken } from "@/lib/security";
 
 export async function isAuthenticated(): Promise<boolean> {
   try {

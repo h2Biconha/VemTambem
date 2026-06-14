@@ -1,12 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
-import { createHash } from "crypto";
 import { cookies } from "next/headers";
 import { getAdminFile } from "@/lib/admin";
-
-export function getSessionToken(username: string, passwordHash: string) {
-  const salt = process.env.JWT_SECRET || "vemtambemsecret123";
-  return createHash("sha256").update(`${username}:${passwordHash}:${salt}`).digest("hex");
-}
+import { verifyPassword, getSessionToken } from "@/lib/security";
 
 export async function POST(request: NextRequest) {
   try {
@@ -22,19 +17,29 @@ export async function POST(request: NextRequest) {
     const creds = JSON.parse(credsContent);
 
     // Support both single user object (legacy) and multi-user dictionary
-    let isValid = false;
-    let storedPassword = "";
-
+    let storedPasswordHash = "";
     if (creds.username && creds.password) {
-      isValid = username === creds.username && password === creds.password;
-      storedPassword = creds.password;
+      if (username === creds.username) {
+        storedPasswordHash = creds.password;
+      }
     } else {
-      storedPassword = creds[username] || "";
-      isValid = !!storedPassword && storedPassword === password;
+      storedPasswordHash = creds[username] || "";
+    }
+
+    // Check if credentials are valid using the verifyPassword PBKDF2 helper
+    // If legacy plain-text password, support direct comparison as fallback
+    let isValid = false;
+    if (storedPasswordHash) {
+      if (storedPasswordHash.includes("$")) {
+        isValid = verifyPassword(password, storedPasswordHash);
+      } else {
+        // Fallback for legacy plain text passwords (not hashed yet)
+        isValid = storedPasswordHash === password;
+      }
     }
 
     if (isValid) {
-      const token = getSessionToken(username, storedPassword);
+      const token = getSessionToken(username, storedPasswordHash);
       
       const hostname = request.nextUrl.hostname;
       const isLocalIp = hostname.startsWith("192.168.") || hostname.startsWith("10.") || hostname === "localhost" || hostname === "127.0.0.1";
@@ -50,6 +55,9 @@ export async function POST(request: NextRequest) {
 
       return NextResponse.json({ success: true });
     }
+
+    // Throttling: introduce a 1.5-second artificial delay on failure to throttle brute-force attacks
+    await new Promise((resolve) => setTimeout(resolve, 1500));
 
     return NextResponse.json({ error: "Usuário ou senha incorretos." }, { status: 401 });
   } catch (error) {

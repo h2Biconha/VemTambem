@@ -1,9 +1,15 @@
 import { NextRequest, NextResponse } from "next/server";
 import { isAuthenticated } from "../check/route";
+import { verifyCsrf } from "@/lib/security";
 import fs from "fs";
 import path from "path";
 
 export async function POST(request: NextRequest) {
+  // CSRF Protection
+  if (!verifyCsrf(request)) {
+    return NextResponse.json({ error: "Requisição rejeitada por suspeita de CSRF." }, { status: 403 });
+  }
+
   const auth = await isAuthenticated();
   if (!auth) {
     return NextResponse.json({ error: "Não autorizado" }, { status: 401 });
@@ -17,14 +23,31 @@ export async function POST(request: NextRequest) {
       return NextResponse.json({ error: "Nenhum arquivo enviado" }, { status: 400 });
     }
 
+    // 1. File Size Validation (Max 5MB)
+    const MAX_SIZE = 5 * 1024 * 1024;
+    if (file.size > MAX_SIZE) {
+      return NextResponse.json({ error: "Arquivo muito grande. Limite máximo de 5MB." }, { status: 400 });
+    }
+
+    // 2. MIME Type Validation
+    if (!file.type.startsWith("image/")) {
+      return NextResponse.json({ error: "Tipo de arquivo inválido. Apenas imagens são permitidas." }, { status: 400 });
+    }
+
+    // 3. File Extension Validation
+    const allowedExtensions = [".png", ".jpg", ".jpeg", ".webp", ".gif", ".jfif", ".svg"];
+    const ext = path.extname(file.name).toLowerCase();
+    if (!allowedExtensions.includes(ext)) {
+      return NextResponse.json({ error: "Extensão de imagem não permitida." }, { status: 400 });
+    }
+
+    // 4. File Name Sanitization (Path Traversal Protection)
+    const cleanBaseName = path.basename(file.name).replace(/[^a-zA-Z0-9.-]/g, "_").toLowerCase();
+    const uniqueFileName = `${Date.now()}_${cleanBaseName}`;
+    const relativePath = `public/images/${uniqueFileName}`;
+
     const bytes = await file.arrayBuffer();
     const buffer = Buffer.from(bytes);
-
-    // Limpa o nome do arquivo para evitar caracteres especiais
-    const cleanFileName = file.name.replace(/[^a-zA-Z0-9.-]/g, "_").toLowerCase();
-    // Adiciona timestamp para ser único
-    const uniqueFileName = `${Date.now()}_${cleanFileName}`;
-    const relativePath = `public/images/${uniqueFileName}`;
 
     const isDev = process.env.NODE_ENV === "development";
     const token = process.env.GITHUB_TOKEN;
