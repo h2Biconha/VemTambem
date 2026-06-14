@@ -14,5 +14,10 @@
   ],
   "image": "/images/personalizado.jpg",
   "faqCategory": "geral",
-  "price": "Sob consulta"
+  "price": "Sob consulta",
+  "gallery": [
+    "/images/personalizado.jpg",
+    "/images/serra.jpg",
+    "/images/city-tour.jpg"
+  ]
 }

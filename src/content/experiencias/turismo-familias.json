@@ -14,5 +14,9 @@
   ],
   "image": "/images/familia.jpg",
   "faqCategory": "maria-fumaca",
-  "price": "Sob consulta"
+  "price": "Sob consulta",
+  "gallery": [
+    "/images/familia.jpg",
+    "/images/caca-tesouro.jpg"
+  ]
 }

@@ -14,5 +14,9 @@
   ],
   "image": "/images/serra.jpg",
   "faqCategory": "serra",
-  "price": "Sob consulta"
+  "price": "Sob consulta",
+  "gallery": [
+    "/images/serra.jpg",
+    "/images/lenheiro.png"
+  ]
 }

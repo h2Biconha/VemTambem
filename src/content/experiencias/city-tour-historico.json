@@ -14,5 +14,10 @@
   ],
   "image": "/images/city-tour.jpg",
   "faqCategory": "geral",
-  "price": "Sob consulta"
+  "price": "Sob consulta",
+  "gallery": [
+    "/images/city-tour.jpg",
+    "/images/religioso.jpg",
+    "/images/personalizado.jpg"
+  ]
 }
