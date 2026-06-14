@@ -1,6 +1,6 @@
 backend:
   name: github
-  repo: seu-usuario-github/nome-do-repositorio # Substitua pelo seu usuário e repositório do GitHub após criá-lo
+  repo: h2Biconha/VemTambem
   branch: main
   auth_endpoint: /api/auth
 
