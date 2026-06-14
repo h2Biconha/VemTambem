@@ -29,6 +29,7 @@ collections:
           - { label: "Instagram Link", name: instagram, widget: string }
           - { label: "Instagram Usuário (Com @)", name: instagramUser, widget: string }
           - { label: "TripAdvisor Link", name: tripAdvisor, widget: string }
+          - { label: "URL da API do Behold.so (Instagram Automático)", name: beholdFeedUrl, widget: string, required: false }
           - name: googleRating
             label: Avaliação do Google (Meu Negócio)
             widget: object

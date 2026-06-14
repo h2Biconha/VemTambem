@@ -30,6 +30,7 @@ export interface CompanyConfig {
   instagram: string;
   instagramUser: string;
   tripAdvisor: string;
+  beholdFeedUrl?: string;
   googleRating: {
     score: number;
     count: number;
@@ -69,6 +70,7 @@ export const companyConfig: CompanyConfig = {
   instagram: "https://instagram.com/vemtambemturismo",
   instagramUser: "@vemtambemturismo",
   tripAdvisor: "https://tripadvisor.com",
+  beholdFeedUrl: "",
   googleRating: {
     score: 4.9,
     count: 128

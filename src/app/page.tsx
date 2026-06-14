@@ -15,6 +15,27 @@ export default async function HomePage() {
   const testimonials = getTestimonials();
   const faqs = getCentralFaqs("geral");
 
+  // Integração com o Behold.so (Instagram Automático)
+  let instagramPosts = company.instagramFeed || [];
+  if (company.beholdFeedUrl) {
+    try {
+      const res = await fetch(company.beholdFeedUrl, { next: { revalidate: 3600 } }); // revalida a cada 1 hora (3600 segundos)
+      if (res.ok) {
+        const data = await res.json();
+        if (Array.isArray(data) && data.length > 0) {
+          instagramPosts = data.map((post: any) => ({
+            id: post.id,
+            imageUrl: post.mediaUrl || post.thumbnailUrl,
+            postUrl: post.permalink,
+            caption: post.caption || ""
+          })).slice(0, 4); // pega no máximo 4 posts
+        }
+      }
+    } catch (err) {
+      console.error("Erro ao carregar o feed do Behold.so, usando mock:", err);
+    }
+  }
+
   return (
     <div className="flex flex-col min-h-screen">
       
@@ -380,7 +401,7 @@ export default async function HomePage() {
           </div>
           
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-            {company.instagramFeed && company.instagramFeed.map((post: any) => (
+            {instagramPosts && instagramPosts.map((post: any) => (
               <a
                 key={post.id}
                 href={post.postUrl}
