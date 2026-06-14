@@ -37,8 +37,8 @@ export default function Footer({ company }: { company?: any }) {
                 className="h-10 sm:h-12 w-auto object-contain transition duration-300 group-hover:scale-105 brightness-0 invert"
               />
             </Link>
-            <p className="text-white/70 text-sm leading-relaxed">
-              {data.slogan} Turismo de experiência autêntico e planejado sob medida no Campo das Vertentes.
+            <p className="text-white/70 text-sm leading-relaxed font-light">
+              {data.slogan} Turismo de experiência planejado com guias credenciados e certificados. Na Serra de São José, contamos com a presença e apoio de biólogos e brigadistas para sua total segurança.
             </p>
             {/* Selos de Credibilidade */}
             <div className="flex gap-4 pt-2">
@@ -167,7 +167,7 @@ export default function Footer({ company }: { company?: any }) {
 
         <div className="border-t border-white/10 mt-16 pt-8 flex flex-col md:flex-row items-center justify-between text-xs text-white/55">
           <p>
-            © {new Date().getFullYear()} {data.name}. Todos os direitos reservados.
+            © {new Date().getFullYear()} {data.name}. Todos os direitos reservados. | Desenvolvido por <a href="https://github.com/h2Biconha" target="_blank" rel="noopener noreferrer" className="hover:text-accent transition font-semibold">h2Biconha</a>
           </p>
           <div className="flex gap-6 mt-4 md:mt-0">
             <Link href="/termos" className="hover:text-white transition">

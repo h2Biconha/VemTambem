@@ -61,11 +61,11 @@ export const companyConfig: CompanyConfig = {
   name: "Vem Também Turismo",
   slogan: "Descubra Minas com quem vive a região.",
   description: "Especialistas em turismo de experiência em São João del Rei e na Serra de São José. Oferecemos roteiros históricos, ecoturismo e atividades exclusivas para famílias com suporte completo.",
-  whatsappNumber: "5532999998888", // Substituível pelo cliente
-  whatsappLink: "https://wa.me/5532999998888",
+  whatsappNumber: "5532984109531", // Substituível pelo cliente
+  whatsappLink: "https://wa.me/5532984109531",
   whatsappMessageDefault: "Olá! Gostaria de planejar meu roteiro com a Vem Também.",
-  email: "contato@vemtambemturismo.com.br",
-  phone: "+55 (32) 99999-8888",
+  email: "vemtambemsj@gmail.com",
+  phone: "(32) 98410-9531",
   instagram: "https://instagram.com/vemtambemturismo",
   instagramUser: "@vemtambemturismo",
   tripAdvisor: "https://tripadvisor.com",
