@@ -4,8 +4,8 @@
   "duration": "2 a 3 horas",
   "difficulty": "Fácil (Para todas as idades)",
   "category": "familiar",
-  "shortDescription": "Aventura lúdica e educativa no Centro Histórico projetada especialmente para famílias com crianças.",
-  "description": "Esqueça passeios históricos entediantes para os pequenos! A Caça ao Tesouro é uma jornada de exploração interativa. Equipados com um mapa temático e pistas enigmáticas, pais e filhos decifram segredos do Brasil Colônia, interagem com lendas locais e descobrem marcos arquitetônicos enquanto se divertem longe das telas.",
+  "shortDescription": "Aventura lúdica e educativa no Centro Histórico ou Serra do Lenheiro projetada especialmente para famílias com crianças.",
+  "description": "Esqueça passeios históricos entediantes para os pequenos! A Caça ao Tesouro é uma jornada de exploração interativa. Equipados com um mapa temático e pistas enigmáticas, pais e filhos decifram segredos do Brasil Colônia, interagem com lendas locais e descobrem marcos arquitetônicos enquanto se divertem longe das telas. E para tornar a aventura ainda mais especial, há a opção Casa ao Tesouro na Serra do Lenheiro,  uma imersão completa que combina natureza, história e mistério em um cenário de tirar o fôlego, onde cada passo revela uma nova surpresa.",
   "included": [
     "Acompanhamento de especialista local (Guia/Facilitador)",
     "Mapa temático da Caça ao Tesouro",
@@ -13,12 +13,11 @@
     "Prêmio surpresa especial no final",
     "Suporte completo de bem-estar (água e frutas)"
   ],
-  "image": "/images/1781469432328_whatsapp_image_2026-06-14_at_17.20.10.jpeg",
+  "image": "/images/1781542696150_chatgpt_image_15_de_jun._de_2026__13_57_51.png",
   "faqCategory": "caca-ao-tesouro",
   "price": "Sob consulta",
   "gallery": [
-    "/images/caca-tesouro.jpg",
     "/images/1781469432328_whatsapp_image_2026-06-14_at_17.20.10.jpeg",
-    "/images/familia.jpg"
+    "/images/1781542682690_chatgpt_image_15_de_jun._de_2026__13_57_51.png"
   ]
 }
