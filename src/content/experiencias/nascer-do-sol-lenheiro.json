@@ -12,8 +12,10 @@
     "Condutor especializado local credenciado",
     "Seguro viagem e aventura individual"
   ],
-  "image": "/images/lenheiro.png",
+  "image": "/images/1781649144730_nascer.jpg",
   "faqCategory": "serra",
   "price": "R$ 200,00 por pessoa (mínimo 2 pessoas)",
-  "gallery": []
+  "gallery": [
+    "/images/1781649149932_nascer.jpg"
+  ]
 }
