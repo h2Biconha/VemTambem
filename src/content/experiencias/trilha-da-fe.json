@@ -12,8 +12,11 @@
     "Seguro viagem individual",
     "Suporte completo e lanche leve (frutas e água)"
   ],
-  "image": "/images/religioso.jpg",
+  "image": "/images/1781648951626_fe.jpg",
   "faqCategory": "geral",
   "price": "R$ 200,00 (mínimo 2 pessoas)",
-  "gallery": []
+  "gallery": [
+    "/images/1781648969940_fe.jpg",
+    "/images/1781649092690_rio_das_mortes.jpg"
+  ]
 }
