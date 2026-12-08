@@ -1,36 +1,48 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Vem Também — turismo de experiências
 
-## Getting Started
+Site de turismo receptivo na região do Campo das Vertentes, com experiências em São João del-Rei, Tiradentes e na Serra de São José.
 
-First, run the development server:
+## O que o site reúne
 
-```bash
+- Roteiros de natureza, história e cultura, incluindo uma caça ao tesouro para famílias
+- Mapa interativo da região
+- Notícias, artigos de parceiros, relatos de viajantes e perguntas frequentes
+- Informações sobre a equipe e formas de contato
+- Solicitação de um guia regional pelo WhatsApp
+- Conteúdo para Instagram integrado ao site
+- Área administrativa para manter o conteúdo do site
+
+As páginas e os conteúdos dos passeios são carregados a partir dos módulos locais em `src/config` e `src/content`.
+
+## Tecnologias
+
+- Next.js 16 com App Router
+- React 19 e TypeScript
+- Tailwind CSS 4
+- Framer Motion e Lucide React
+
+## Executar localmente
+
+Requisitos: Node.js e npm.
+
+```sh
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Abra [http://localhost:3000](http://localhost:3000).
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Verificações
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```sh
+npm run lint
+npm run build
+```
 
-## Learn More
+## Estrutura
 
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- `src/app/`: páginas e rotas do site
+- `src/components/`: componentes reutilizáveis
+- `src/config/`: configurações de empresa, guias e artigos
+- `src/content/`: conteúdo das experiências, notícias e depoimentos
+- `public/`: imagens e arquivos públicos
